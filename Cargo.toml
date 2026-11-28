@@ -1,0 +1,72 @@
+[package]
+name = "rbx-engine"
+version = "0.1.0"
+edition = "2024"
+description = "Rust-based Roblox engine focused on maximum FPS using DirectX 12"
+repository = "https://github.com/yourusername/rbx-engine"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "rbx_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rbx-engine"
+path = "src/main.rs"
+
+[dependencies]
+# DirectX 12 via windows-rs
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_Graphics_Direct3D",
+] }
+
+# Window management
+winit = { version = "0.30", features = ["rwh_06"] }
+raw-window-handle = "0.6"
+
+# Math for 3D graphics
+glam = "0.24"
+
+# .rbxl file parsing
+rbx_binary = "3.0"
+rbx_dom_weak = "0.7"
+
+# Luau VM for scripting
+luau = "0.739"
+
+# Asset loading (images, meshes)
+image = "0.25"
+gltf = { version = "0.5", features = ["KHR_binary_glTF"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+
+# Async runtime
+tokio = { version = "1.38", features = ["full"] }
+
+# Utilities
+anyhow = "1.0"
+thiserror = "1.0"
+parking_lot = "0.12"
+slotmap = "1.0"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+debug = true

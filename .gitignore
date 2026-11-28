@@ -1,0 +1,49 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Logs
+*.log
+logs/
+
+# Assets (large files - use Git LFS instead)
+*.rbxl
+*.rbxm
+*.gltf
+*.glb
+*.obj
+*.fbx
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.hdr
+*.exr
+
+# Shaders (compiled)
+*.cso
+*.dxil
+
+# Profiling
+*.profraw
+*.profdata
